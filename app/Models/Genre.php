@@ -2,16 +2,17 @@
 
 namespace App\Models;
 
-class Genre
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class Book extends Model
 {
-    public static function all()
+    use HasFactory;
+
+    protected $fillable = ['title', 'price', 'author_id'];
+
+    public function author()
     {
-        return [
-            ['id' => 1, 'name' => 'Science Fiction'],
-            ['id' => 2, 'name' => 'Fantasy'],
-            ['id' => 3, 'name' => 'Romance'],
-            ['id' => 4, 'name' => 'Horror'],
-            ['id' => 5, 'name' => 'Mystery'],
-        ];
+        return $this->belongsTo(Author::class);
     }
 }
